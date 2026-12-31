@@ -43,7 +43,7 @@ Attributes that drive this:
 - `apply_props` (optional): written to `[properties]` in `waydroid.cfg`
 - `skip_extract`: set to true for bare APKs
 
-`Magisk` overrides the most: it always re-downloads with no MD5 check, has its own `set_path_perm`, clears its files from `/var/lib/waydroid/overlay_rw`, and writes to the user's Waydroid data directory.
+`Magisk` overrides the most: it checks a pinned SHA-256 (`act_sha256`) instead of an MD5 and stops with an error on a mismatch, has its own `set_path_perm`, clears its files from `/var/lib/waydroid/overlay_rw`, and writes to the user's Waydroid data directory.
 
 ### Two filesystem modes
 
