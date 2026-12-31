@@ -68,6 +68,6 @@ Existing behaviour that is easy to trip over:
 - `Mitm` has no `files`, so removing it does nothing.
 - `Logger` has `warning()`, not `warn()`.
 - `install_app` refuses libndk and libhoudini together; `remove_app` allows both on purpose.
-- `add_props` always rewrites `resetprop.rc`, because older versions generated it with a wrong script path (`/system/bin`).
+- `add_props` writes `resetprop.sh` to `/system/etc`, but `resetprop.rc` runs it from `/system/bin`, so it never runs. **Don't just fix the path:** on Android 13 the script running at boot puts `hwcomposer`/`surfaceflinger` in a crash loop and Waydroid never finishes starting (tried 2026-12-31). `init` already loads `/vendor/waydroid.prop` itself, so the script isn't needed there.
 - `WAYDROID_CONFIG` is honoured in `tools/`, but `add_props`/`remove_props` hardcode `/var/lib/waydroid/waydroid.cfg`.
 - The README is out of date in places: `main.py google` is now `certified`, and `nodataperm` goes under `hack`, not `install`.
