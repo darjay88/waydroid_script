@@ -65,9 +65,9 @@ Existing behaviour that is easy to trip over:
 - The menu and the CLI have different choices: `fdroidpriv` is only in the menu, `mitm` is only in the CLI, and the microG variant can only be picked in the menu (the CLI always uses `Standard`).
 - `hack_option` ignores `-a`; hacks always use their Android 11 downloads.
 - `remove_app` in non-overlay mode unmounts the images but never mounts them first.
-- `FDroidPriv.files` is missing commas, so it is one long string and uninstall removes nothing. `Mitm` has no `files`, so removing it does nothing either.
-- `Logger` has `warning()`, not `warn()`. The "not supported on your CPU" branches for libndk/libhoudini call `warn()` and crash.
-- The `"houdini" not in app` / `"ndk" not in app` guards never match (the names are `libhoudini`/`libndk`), so selecting both installs both.
-- `add_props` writes `resetprop.sh` to `/system/etc`, but the generated `resetprop.rc` runs it from `/system/bin`.
+- `Mitm` has no `files`, so removing it does nothing.
+- `Logger` has `warning()`, not `warn()`.
+- `install_app` refuses libndk and libhoudini together; `remove_app` allows both on purpose.
+- `add_props` always rewrites `resetprop.rc`, because older versions generated it with a wrong script path (`/system/bin`).
 - `WAYDROID_CONFIG` is honoured in `tools/`, but `add_props`/`remove_props` hardcode `/var/lib/waydroid/waydroid.cfg`.
 - The README is out of date in places: `main.py google` is now `certified`, and `nodataperm` goes under `hack`, not `install`.
