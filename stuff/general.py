@@ -82,12 +82,13 @@ class General:
                 f.write(
                     "while read line; do /system/etc/resetprop ${line%=*} ${line#*=}; done < /vendor/waydroid.prop\n")
             os.chmod(os.path.join(bin_dir, "resetprop.sh"), 0o755)
-        # Always rewritten: older versions generated it with a wrong script path
-        os.makedirs(os.path.dirname(resetprop_rc), exist_ok=True)
-        with open(resetprop_rc, "w") as f:
-            f.write(
-                "on post-fs-data\n    exec u:r:su:s0 root root -- /system/bin/sh /system/etc/resetprop.sh\n")
-        os.chmod(resetprop_rc, 0o644)
+        if not os.path.isfile(resetprop_rc):
+            if not os.path.exists(os.path.dirname(resetprop_rc)):
+                os.makedirs(os.path.dirname(resetprop_rc))
+            with open(resetprop_rc, "w") as f:
+                f.write(
+                    "on post-fs-data\n    exec u:r:su:s0 root root -- /system/bin/sh /system/bin/resetprop.sh")
+            os.chmod(resetprop_rc, 0o644)
 
         cfg = configparser.ConfigParser()
         cfg.read("/var/lib/waydroid/waydroid.cfg")
