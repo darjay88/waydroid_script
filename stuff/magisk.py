@@ -16,7 +16,7 @@ class Magisk(General):
     dl_file_name = "magisk.apk"
     extract_to = "/tmp/magisk_unpack"
     magisk_dir = os.path.join(partition, "etc", "init", "magisk")
-    files = ["etc/init/magisk", "etc/init/bootanim.rc"]
+    files = ["etc/init/magisk", "etc/init/bootanim.rc", "etc/init/bootanim.rc.gz"]
     oringinal_bootanim = """
 service bootanim /system/bin/bootanimation
     class core animation
